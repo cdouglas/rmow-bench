@@ -1,6 +1,7 @@
 target/
 .venv/
 results/
+archive/
 __pycache__/
 .jqwik-database
 store/

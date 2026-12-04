@@ -92,6 +92,14 @@ bin/matrix.sh --build configs/w128k-upd-*.json     # several, from a build snaps
   - `oplog.bin`;
   - `steps.jsonl`: one record per arm, step and phase;
   - `versions/` with `--dump-versions`.
+- **Raw results are archived (since 2026-12-03).** labbook imports each run into `archive/` (facts
+  as checked Parquet, every other file as a blob; not in git), and `lab backup --retire` puts its
+  raw directory in the bucket (gs://batavia/labbook/rmow-bench) and deletes it from `results/`, so
+  a standing run may have no directory here. The lab reads archived runs from the archive. A script
+  that needs a raw file (`analysis/hybrid_model.py` and `layout_model.py` read `oplog.bin`) needs
+  `cd lab && lab restore --runs '<label>-*' --to <dir>` first. An op log is stored once however
+  many runs share it, checked by the manifest's `oplog_sha256`. Never delete raw results any other
+  way. The labbook skill's references/archive.md has the commands.
 - `results/` is not in git. **Never edit results.** Outdated runs (replaced by a rerun, or
   retired) are deleted rather than kept, when the user decides. Deleting is permanent, so first
   record in `docs/EXPERIMENTS.md` (Retired runs) what goes and why, and carry over anything a

@@ -5,6 +5,13 @@ version = 1
 name = "rmow-bench"
 root = ".."
 
+# The archive (since 2026-12-03): each run's facts as checked Parquet and its other files as
+# blobs; ingest reads archived runs from here. `lab backup --retire` puts each run's raw directory
+# in the bucket (labbook's config: gs://batavia/labbook/rmow-bench) and deletes it from results/;
+# `lab restore --runs GLOB` brings it back. The skill's references/archive.md.
+[archive]
+path = "archive"    # relative to the project root: rmow-bench/archive, outside git
+
 # bin/run.sh writes results/<label>-<config hash>/<UTC start>/ with manifest.json, steps.jsonl and,
 # with --dump-versions, versions/<arm>/**/*.parquet plus versions/versions.csv. Retired runs are
 # renamed superseded-*; the run id comes from the manifest, so it survives the rename.

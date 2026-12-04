@@ -35,7 +35,8 @@ in the cloud on 2026-11-11: the only measured check of the simulation until a cl
 | [docs/DESIGN.md](DESIGN.md) | The format-level findings: writer rules, footer order, split files, compaction. |
 | [docs/PLAN.md](PLAN.md) | The plan as approved on 2026-10-20. Its default matrix is not what ran. |
 | `lab/` | The results database and pages (labbook). `lab serve` shows the pages as a site, whose front page lists the campaigns and every run. |
-| `results/` | The raw runs, one directory per configuration (`<label>-<hash>/<start>/`). Not in git. |
+| `results/` | The raw runs, one directory per configuration (`<label>-<hash>/<start>/`). Not in git. Since 2026-12-03 a run backed up to the bucket may be gone from here (next row). |
+| `archive/` | labbook's archive of the runs (since 2026-12-03; not in git): their facts as checked Parquet, which the lab reads, and their other files once each (an op log once however many runs share it). `lab backup --retire` keeps each run's raw directory in gs://batavia/labbook/rmow-bench and deletes it from `results/`; `lab restore --runs GLOB` brings it back, byte for byte (CLAUDE.md, Results). |
 | `docs/measurements/` | The footer micro-benchmarks' JMH output (2026-10-20), the source of the footer cost in docs/CONFIG.md (`maxRowGroupsPerFile`). |
 
 ## The designs
