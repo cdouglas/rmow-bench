@@ -12,6 +12,13 @@ root = ".."
 [archive]
 path = "archive"    # relative to the project root: rmow-bench/archive, outside git
 
+# Paths no run holds, backed up as one object each (extra/<path>.tar.zst) and kept here: the build
+# snapshots that runs name (versions.build_snapshot: the jar and the fork's jars as they ran, which
+# ~/.m2 no longer holds; diag-mor's JIT and GC logs) and the container runner's campaign records.
+# `lab restore --extras GLOB` brings one back.
+[backup]
+extras = ["results/builds/*", "results/campaigns/*"]
+
 # bin/run.sh writes results/<label>-<config hash>/<UTC start>/ with manifest.json, steps.jsonl and,
 # with --dump-versions, versions/<arm>/**/*.parquet plus versions/versions.csv. Retired runs are
 # renamed superseded-*; the run id comes from the manifest, so it survives the rename.
