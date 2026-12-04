@@ -141,6 +141,14 @@ Outdated runs are deleted, not kept: `results/` is not in git, so this section r
 and why. What their data showed, where it still matters, is in [LESSONS.md](LESSONS.md); the
 entries before 2026-11-12, with their numbers, are this file at bfbdf33.
 
+**Deleted 2026-12-03: the fuzzer's output** (`results/fuzz`, 14 rounds, 1.5 GB; not backed up, by
+the user's decision): the calibrations of the planted bugs at 0942497, 9ff9176 and 6daa887
+(`calibration-*`, `cal-*`), the 128 MiB suite's rounds at 9ff9176 (`w128-mixed`,
+`w128-event-time`, `w128-heavy`) and `spot-oracle-out`. What they found is in
+[ROADMAP.md](ROADMAP.md) and `bin/fuzz-mutants.py`'s docstring. The only failures they kept, six in
+the `w128` rounds, were timeouts on a loaded havoc that passed on the laptop. Any round runs again
+from its seeds at its commit (`bin/fuzz.sh --seed`).
+
 **Deleted 2026-11-18: four of the 128 MiB suite's laptop twins** (4 runs, 4.4 GB): RMoW-append's
 update twin and the three inserts twins of campaign `w128-twins`
 (`w128-upd-append-ffaf06363184/20261115T071922Z`, `w128-ing-mor-79aaf8e840cb/20261115T135516Z`,

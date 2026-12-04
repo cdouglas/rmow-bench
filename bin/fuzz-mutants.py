@@ -27,8 +27,9 @@ row group 59 of 60 seeds, a cut losing a row 39, a cut splitting one event time 
 file taking the joined inserts 46, and RMoW-external's index left behind by the rows its footers
 move up 1 (by the check after each such write; none of 60 before it).
 
-All of them at 9ff9176, on havoc (2026-11-13, results/fuzz/cal-9ff9176-<profile>; each pair's
-seeds split among 4 workers): every required mutant caught under each profile, and `none` clean.
+All of them at 9ff9176, on havoc (2026-11-13, results/fuzz/cal-9ff9176-<profile>, deleted
+2026-12-03; each pair's seeds split among 4 workers): every required mutant caught under each
+profile, and `none` clean.
 The event-time profile caught its five as above, seed for seed. The default draws, which reach the
 event-time merge only in their inserts-only runs, caught four of its five in 2 to 4 seeds of 60
 (the index left behind in none); the heavy draws never run inserts alone, so they never reach it.

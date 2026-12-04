@@ -560,7 +560,7 @@ lower.
   `w128-mixed`, `w128-event-time` and `w128-heavy` (two hours each from seed 1001; 5,423 seeds),
   no wrong result. Their six failures were timeouts under a load average near 200, and each passed
   on the laptop, in 3 to 13 minutes. Every mutant's calibration (`results/fuzz/cal-9ff9176-*`,
-  bin/fuzz-mutants.py's docstring): every required mutant caught under each profile, the five
+  deleted 2026-12-03; bin/fuzz-mutants.py's docstring): every required mutant caught under each profile, the five
   event-time ones as on the laptop. RMoW-append on the updates runs 30 writes, since it
   copies whole row groups. On the inserts RMoR, RMoW-external and RMoW-append are projected, not
   run (revised 2026-11-12, W4–W5; lab/pages/inserts-128.md): the event-time merge at θ 0 would
@@ -669,7 +669,7 @@ lower.
     tables reach the per-row-group paths. No wrong result; the timeouts were the cut's small strides
     decoding large footers. The two new mutants are caught at 0942497 (1 of 60 seeds each);
   - [x] every mutant's calibration at 0942497, since the fuzzer's draws changed
-    (`results/fuzz/calibration-0942497` and `-heavy`, 2026-11-11): every required mutant caught
+    (`results/fuzz/calibration-0942497` and `-heavy`, 2026-11-11; deleted 2026-12-03): every required mutant caught
     in the default draws; in the heavy ones all but the locate by key (none of 60, where the
     default draws catch it in about one seed in 60), now measured there, not required;
   - [x] reference runs: `workloads-ref` on havoc at b49a57f (requests and bytes) and on the laptop
@@ -734,7 +734,7 @@ lower.
     which the results page times the updates from), with a verification run of each on havoc
     (`w128-keys-verify`: all five passed and equal their measured runs in every record), and the
     planted bugs' calibration at 6daa887 passed on all three profiles
-    (`results/fuzz/cal-6daa887-*`).
+    (`results/fuzz/cal-6daa887-*`, deleted 2026-12-03).
     RMoW-append's and the inserts' laptop twins (`w128-twins`) had run with it, a few percent of
     their reads' work. **Decided (the user, 2026-11-18):** rerun those four without it, and delete
     the old four once the reruns check out. Done 2026-11-18: campaign `w128-twins-2`
